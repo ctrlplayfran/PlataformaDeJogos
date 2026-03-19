@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybridbots GameVerse - Pro</title>
+    <style>
+        /* IMPORTANDO A FONTE ESTILO GTA */
+        @font-face {
+            font-family: 'Pricedown';
+            src: url('https://db.onlinewebfonts.com/t/9da1ef45fb9f7831cf02b7921a998b46.woff2') format('woff2');
+        }
+
+        :root {
+            --verde-neon: #88dcb2;
+            --verde-glow: rgba(136, 220, 178, 0.3);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --bg-dark: #020504;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- FUNDO COM COBRAS PULSANTES --- */
+        .snake-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: linear-gradient(160deg, #0a1f16 0%, var(--bg-dark) 70%);
+        }
+
+        .snake-image {
+            position: absolute;
+            opacity: 0.15;
+            filter: drop-shadow(0 0 15px var(--verde-glow));
+            animation: snakePulse 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .snake-1 { top: 10%; left: -5%; width: 40%; transform: rotate(-15deg); }
+        .snake-2 { bottom: 5%; right: -10%; width: 50%; transform: rotate(10deg); animation-delay: 2s; }
+
+        @keyframes snakePulse {
+            0%, 100% { opacity: 0.15; filter: drop-shadow(0 0 15px var(--verde-glow)); }
+            50% { opacity: 0.3; filter: drop-shadow(0 0 30px var(--verde-neon)); }
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Pricedown', sans-serif;
+            font-size: 34px;
+            color: #fff;
+            text-shadow: 0 0 15px var(--verde-glow);
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--verde-neon); }
+
+        .btn-top {
+            border: 1px solid var(--verde-neon);
+            padding: 9px 22px;
+            border-radius: 25px;
+            background: transparent;
+            color: var(--verde-neon);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero h1 {
+            font-family: 'Pricedown', sans-serif;
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 25px var(--verde-glow);
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 35px;
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* GRID DE CARDS */
+        .games-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0 8% 100px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 5;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--verde-neon);
+            box-shadow: 0 15px 40px rgba(136, 220, 178, 0.2);
+        }
+
+        /* CONTAINER DA IMAGEM DO CARD (COM EFEITO SCANNER) */
+        .card-img {
+            width: 100%;
+            height: 160px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+            position: relative; /* Necessário para o posicionamento do scanner */
+            overflow: hidden; /* Corta o scanner fora da borda */
+            transition: 0.3s;
+        }
+
+        /* ÍCONES LUCIDE DENTRO DO CARD */
+        .card-img i {
+            width: 52px;
+            height: 52px;
+            color: var(--verde-neon);
+            filter: drop-shadow(0 0 10px var(--verde-glow));
+            transition: 0.3s ease;
+            z-index: 2; /* Garante que o ícone fique sobre o scanner */
+        }
+
+        .card:hover .card-img i {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px var(--verde-neon));
+        }
+
+        /* --- O EFEITO SCANNER (Pseudo-elemento) --- */
+        .card-img::after {
+            content: '';
+            position: absolute;
+            top: -100%; /* Começa acima */
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(136, 220, 178, 0.0) 40%,
+                rgba(136, 220, 178, 0.2) 50%, /* Linha de luz central */
+                rgba(136, 220, 178, 0.0) 60%,
+                transparent 100%
+            );
+            z-index: 1;
+            transition: none; /* Sem transição suave ao voltar */
+        }
+
+        /* ANIMAÇÃO DO SCANNER NO HOVER DO CARD */
+        .card:hover .card-img::after {
+            animation: scannerLoop 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scannerLoop {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        .card h3 {
+            font-family: 'Pricedown', sans-serif;
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .card p {
+            color: #999;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-play {
+            display: inline-block;
+            padding: 12px 35px;
+            background: var(--verde-neon);
+            color: #020504;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-play:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: rgba(0,0,0,0.9);
+            border-top: 1px solid var(--glass-border);
+            font-size: 13px;
+            color: #555;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="snake-bg">
+        <svg class="snake-image snake-1" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 50 C 20 20, 40 20, 50 50 S 80 80, 90 50" stroke="#88dcb2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="snake-image snake-2" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 50 C 80 80, 60 80, 50 50 S 20 20, 10 50" stroke="#88dcb2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <header>
+        <div class="logo">Hybridbots</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">Games</a>
+            <a href="#" class="btn-top">Sign Up</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Hybridbots GameVerse</h1>
+        <p>Explore o universo digital com a melhor experiência de jogo em mundo aberto. Desafie-se, evolua e conquiste o topo do ranking mundial.</p>
+        <div style="display: flex; justify-content: center; gap: 20px;">
+            <a href="#" class="btn-play" style="background: #fff;">Explorar Jogos</a>
+            <a href="#" class="btn-play" style="background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;">Saiba Mais</a>
+        </div>
+    </section>
+
+    <section class="games-grid">
+        <div class="card">
+            <div class="card-img">
+                <i data-lucide="split"></i>
+            </div>
+            <h3>Snake Game</h3>
+            <p>O clássico com uma pegada neon futurista e alta velocidade.</p>
+            <a href="game.html" class="btn-play">Play Now</a>
+        </div>
+
+        <div class="card">
+            <div class="card-img">
+                <i data-lucide="dices"></i>
+            </div>
+            <h3>Lucky Bet</h3>
+            <p>Sua sorte é testada a cada movimento. Arrisque e ganhe.</p>
+            <a href="cliquegame.html" class="btn-play">Play Now</a>
+        </div>
+
+        <div class="card">
+            <div class="card-img">
+                <i data-lucide="cpu"></i>
+            </div>
+            <h3>Logic Hub</h3>
+            <p>Desafios matemáticos apenas para mentes brilhantes.</p>
+            <a href="desafio.html" class="btn-play">Play Now</a>
+        </div>
+    </section>
+
+    <footer>
+        Desenvolvido por Francielly Alves<br>
+        © 2026 Hybridbots GameVerse - Todos os direitos reservados
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

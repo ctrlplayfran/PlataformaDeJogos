@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Snake Game</title>
+
+    <!-- Fonte personalizada para dar um visual mais moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Link para o arquivo CSS -->
+    <link rel="stylesheet" href="gamestyle.css">
+</head>
+
+<body>
+    <!-- Container principal para centralizar o conteúdo -->
+    <div class="game-container">
+        <!-- Título do jogo -->
+        <h1>Snake Game</h1>
+        <!-- Canvas onde o jogo será desenhado -->
+        <canvas id="game-canvas" width="400" height="400"></canvas>
+        <!-- Exibição da pontuação -->
+        <div class="score">Pontuação: <span id="score">0</span></div>
+        <!-- Botão para reiniciar o jogo -->
+        <button id="restart-button">Reiniciar</button>
+        <br>
+        <br>
+        <!-- Link para voltar à página de jogos -->
+        <a class="voltar" href="plataformajogos.html" target="_self">Voltar</a>
+        
+    </div>
+    
+    <!-- Link para o arquivo JavaScript -->
+    <script src="gamescript.js"></script>
+</body>
+
+</html>

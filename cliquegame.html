@@ -1,0 +1,49 @@
+<!DOCTYPE html> <!-- Informa ao navegador que estamos usando HTML5 -->
+
+<html lang="pt-br"> <!-- Início do documento HTML e define o idioma como português do Brasil -->
+
+<head> <!-- Parte de configurações do site (não aparece na tela) -->
+
+<meta charset="UTF-8"> <!-- Permite usar acentos e caracteres especiais corretamente -->
+
+<title>Jogo Simples</title> <!-- Nome que aparece na aba do navegador -->
+
+</head> <!-- Fim da parte de configurações -->
+
+<body> <!-- Tudo dentro do body aparece na tela -->
+
+<h1>Jogo da Sorte</h1> <!-- Título principal da página -->
+
+<p>Clique no botão e veja se você ganhou!</p> <!-- Parágrafo explicando o que fazer -->
+
+<!-- Botão que chama a função jogar() quando for clicado -->
+<button onclick="jogar()">Jogar</button>
+
+<!-- Parágrafo vazio que será usado para mostrar o resultado -->
+<p id="resultado"></p> <!-- id serve para o JavaScript identificar esse elemento -->
+
+<script> <!-- Início do código JavaScript -->
+
+function jogar() { // Cria uma função chamada "jogar" que será executada ao clicar no botão
+
+    // Gera um número aleatório entre 0 e 1
+    let numero = Math.random(); 
+    // "let" cria uma variável chamada numero
+    // Math.random() gera um número decimal aleatório entre 0 e 1
+
+    // Se o número for maior que 0.5, o jogador ganha
+    if (numero > 0.5) { 
+        // document representa a página inteira
+        // getElementById("resultado") pega o elemento com id="resultado"
+        // textContent altera o texto que aparece dentro dele
+        document.getElementById("resultado").textContent = "🎉 Você ganhou!";
+    } else { 
+        // Se o número NÃO for maior que 0.5, o jogador perde
+        document.getElementById("resultado").textContent = "😢 Você perdeu!";
+    }
+} // Fim da função jogar
+
+</script> <!-- Fim do JavaScript -->
+
+</body> <!-- Fim do conteúdo visível da página -->
+</html> <!-- Fim do documento HTML -->

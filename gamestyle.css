@@ -1,0 +1,113 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Press Start 2P", system-ui;
+}
+
+/* PALETA UNIFICADA */
+:root {
+    --verde-escuro: #247a56;
+    --verde-medio: #3d936d;
+    --verde-suave: #56ab84;
+    --verde-claro: #6fc49b;
+    --verde-neon: #88dcb2;
+
+    --verde-glow: rgba(136, 220, 178, 0.3);
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --bg-dark: #020504;
+}
+
+/* Fundo geral */
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #0a1f17, var(--bg-dark));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container (efeito glass + glow) */
+.game-container {
+    background: var(--glass);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+
+    border: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.6),
+        0 0 20px var(--verde-glow);
+}
+
+/* Título */
+.game-container h1 {
+    color: var(--verde-neon);
+    margin-bottom: 20px;
+    font-size: 20px;
+
+    text-shadow: 0 0 10px var(--verde-glow);
+}
+
+/* Canvas */
+canvas {
+    background: #000;
+    border: 4px solid var(--verde-neon);
+    border-radius: 12px;
+
+    display: block;
+    margin: 0 auto 20px auto;
+
+    box-shadow: 0 0 15px var(--verde-glow);
+}
+
+/* Pontuação */
+.score {
+    color: var(--verde-claro);
+    margin-bottom: 15px;
+    font-size: 12px;
+
+    text-shadow: 0 0 5px var(--verde-glow);
+}
+
+/* Botão */
+#restart-button {
+    padding: 10px 20px;
+    font-size: 12px;
+
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-suave));
+    color: #fff;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow: 0 0 10px var(--verde-glow);
+}
+
+#restart-button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, var(--verde-suave), var(--verde-claro));
+    box-shadow: 0 0 20px var(--verde-neon);
+}
+
+/* Link voltar */
+.voltar {
+    text-decoration: none;
+    color: var(--verde-neon);
+    font-size: 10px;
+
+    transition: 0.3s;
+}
+
+.voltar:hover {
+    color: #fff;
+    text-shadow: 0 0 10px var(--verde-neon);
+}
